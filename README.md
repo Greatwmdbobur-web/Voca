@@ -2,7 +2,7 @@
 
 IELTS va CEFR imtihonlariga tayyorlanayotgan o'zbek o'quvchilari uchun ingliz tili lug'ati.
 
-- 6 ta mavzu, 15 tadan B2–C1 so'z: o'zbekcha tarjima, IPA, misol gaplar, birikmalar va o'zbek o'quvchilari ko'p qiladigan xatolar
+- 50 ta IELTS mavzusi, har birida 15 tadan B1–C1 so'z (jami 750): o'zbekcha tarjima, IPA, misol gaplar, birikmalar va o'zbek o'quvchilari ko'p qiladigan xatolar; mavzu qidiruvi
 - 3 bosqich: mavzu tanlash → 15 ta so'zni o'rganish → aralash test (tanlash, bo'sh joyni to'ldirish, yozish)
 - Xato qilingan so'zlar qayta chiqadi, "Qiyin so'zlar" ro'yxatiga tushadi va oraliqli takrorlash (SRS) bo'yicha qaytariladi
 - XP, kunlik seriya, US/UK talaffuz, o'zbekcha/inglizcha interfeys
