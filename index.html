@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So'zMaster</title>
+<meta name="description" content="IELTS va CEFR uchun ingliz tili lug'ati: o'zbek tilida tushuntirishlar, testlar va takrorlash.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2a516'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%231d3c9e'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Noto+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a focused, encouraging study companion; quick and calm, never noisy.
+   IDEA: Registan tilework. Lapis majolica panels frame a deck of study cards.
+   PICTURE: the live card / question itself, framed by a girih star band.
+   COLOUR and TYPE: lapis #1d3c9e dominant, turquoise #12a39a support, saffron #f2a516 accent; Unbounded titles, Noto Sans body.
+   LAYOUT: lapis header band with stats, then one centred working column (max 860px); topics as a two-column grid that stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7fc,#0a1028);--ink:light-dark(#111936,#e9edf9);--card:light-dark(#ffffff,#121b3c);
+--line:light-dark(#dfe4f1,#26315c);--mut:light-dark(#566089,#9ba6ca);--soft:light-dark(#eef1fa,#18224a);
+--lap:#1d3c9e;--lapd:light-dark(#16307f,#0f1d55);--tq:#12a39a;--sun:#f2a516;
+--good:light-dark(#0f8a5a,#3ccf8e);--goodbg:light-dark(#e3f6ee,#0f3326);--bad:light-dark(#c63552,#ff7d93);--badbg:light-dark(#fcebef,#3a1622);
+--mark:light-dark(#fff1c9,#4a3a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Unbounded,"Noto Sans",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+header.top{position:relative;background:var(--lap);color:#fff;overflow:hidden}
+header.top svg.tile{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.bar{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:20px;color:#fff;background:none;border:0;padding:6px 0}
+.logo i{width:30px;height:30px;display:grid;place-items:center;background:var(--sun);color:var(--lap);border-radius:8px;font-style:normal;font-size:15px}
+.sp{flex:1}
+.seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:7px 12px;border-radius:999px;font-size:14px;min-height:36px}
+.seg button.on{background:#fff;color:var(--lap);font-weight:700}
+.hero{position:relative;padding:8px 0 26px}
+.hero h1{font-size:clamp(26px,4.4vw,40px);font-weight:700;max-width:18ch}
+.hero p{margin:8px 0 0;opacity:.85;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.st{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px}
+.st b{display:block;font-family:Unbounded;font-size:clamp(20px,3vw,26px);font-weight:700;white-space:nowrap}
+.st span{font-size:13px;opacity:.85}
+.goal{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:8px;overflow:hidden}.goal i{display:block;height:100%;background:var(--sun);border-radius:9px}
+main{padding:24px 0 60px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 0 12px;flex-wrap:wrap}
+.sec h2{font-size:20px}
+.sec small{color:var(--mut)}
+.review{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:16px;padding:18px}
+.review .n{font-family:Unbounded;font-size:34px;font-weight:700;color:var(--sun);min-width:2ch;text-align:center}
+.review div.t{flex:1 1 220px}.review h3{font-size:17px}.review p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.topic .sw{position:absolute;right:-18px;top:-18px;width:78px;height:78px;opacity:.9}
+.topic h3{font-size:16px;padding-right:56px}
+.topic .en{color:var(--mut);font-size:13px;margin-top:-6px}
+.prog{display:flex;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%}.prog .m{background:var(--tq)}.prog .f{background:var(--sun)}
+.legend{display:flex;gap:12px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.legend b{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--lap)}
+.btn.pri{background:var(--lap);border-color:var(--lap);color:#fff}
+.btn.pri:hover{background:var(--lapd)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#1b1500}
+.btn.ghost{background:none;border-color:transparent;color:var(--mut)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+.chip:hover{border-color:var(--tq)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h3{font-size:16px;margin-bottom:6px}
+.help{color:var(--mut);font-size:14px;margin:4px 0 10px}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px}
+input[type=text]:focus,textarea:focus{border-color:var(--lap);outline:none}
+textarea{min-height:170px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.err{color:var(--bad);font-size:14px;margin-top:8px}
+/* session pages */
+.shead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.shead h2{font-size:18px;flex:1}
+.phase{font-size:13px;color:var(--mut)}
+.dots{display:flex;gap:4px;margin:6px 0 16px}
+.dots button{flex:1;height:8px;border:0;border-radius:9px;background:var(--soft);padding:0;min-width:0}
+.dots button.seen{background:var(--tq)}.dots button.cur{background:var(--lap)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,40,120,.35)}
+.card .face{padding:clamp(18px,4vw,30px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--soft),transparent)}
+.wordline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.word{font-family:Unbounded;font-weight:700;font-size:clamp(28px,6vw,46px);line-height:1.05;overflow-wrap:anywhere}
+.badge{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--soft);color:var(--lap);border:1px solid var(--line)}
+:root[data-theme=dark] .badge{color:#9db4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .badge{color:#9db4ff}}
+.badge.c{background:var(--sun);color:#1b1500;border-color:var(--sun)}
+.ipa{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--mut);font-size:18px;flex-wrap:wrap}
+.aud{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:6px 14px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.aud svg{width:18px;height:18px}
+.uz{font-size:clamp(20px,3.4vw,26px);font-weight:700;margin-top:14px;color:var(--tq)}
+.body{padding:clamp(18px,4vw,30px);display:grid;gap:16px}
+.lbl{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:3px}
+.ex{font-size:18px}.exu{color:var(--mut);margin-top:4px}
+mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:4px;font-weight:700}
+.cols{display:flex;flex-wrap:wrap;gap:6px}.cols span{background:var(--soft);border-radius:8px;padding:4px 10px;font-size:15px}
+.mis{background:var(--badbg);border-radius:12px;padding:12px 14px;border-left:4px solid var(--bad)}
+.mis .lbl{color:var(--bad)}
+.nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.kbd{font-size:13px;color:var(--mut)}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--mut);background:var(--soft)}
+td.w{font-weight:700}
+/* test */
+.tprog{display:flex;height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin:4px 0 6px}
+.tprog i{display:block;height:100%;transition:width .3s}
+.tleg{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-bottom:16px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.q{padding:clamp(20px,4vw,32px)}
+.qk{font-size:13px;font-weight:700;color:var(--tq);margin-bottom:10px}
+.qt{font-size:clamp(22px,4vw,30px);font-weight:700;font-family:Unbounded;line-height:1.2}
+.qs{font-size:clamp(18px,3vw,21px);line-height:1.5}
+.gap{display:inline-block;min-width:5em;border-bottom:3px solid var(--lap);height:1.1em;vertical-align:-2px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px;min-height:56px;font-size:16px}
+.opt:hover:not([disabled]){border-color:var(--lap)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--soft);font-size:13px;font-weight:700}
+.opt.ok{border-color:var(--good);background:var(--goodbg)}.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt[disabled]{cursor:default}
+form.typ{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}form.typ input{flex:1 1 220px}
+.fb{padding:16px clamp(20px,4vw,32px);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fb.ok{background:var(--goodbg)}.fb.no{background:var(--badbg)}
+.fb .msg{flex:1 1 260px}.fb h3{font-size:17px}.fb.ok h3{color:var(--good)}.fb.no h3{color:var(--bad)}
+.fb p{margin:2px 0 0;font-size:15px}
+.big{font-family:Unbounded;font-weight:700;font-size:clamp(40px,8vw,64px);color:var(--tq);line-height:1}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.res b{display:block;font-family:Unbounded;font-size:24px}
+.res span{color:var(--mut);font-size:13px}
+.list{display:grid;gap:8px}
+.li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;flex-wrap:wrap}
+.li b{flex:0 1 9em}.li span{color:var(--mut);flex:1 1 140px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.foot{color:var(--mut);font-size:13px;margin-top:40px}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.anim{animation:pop .25s ease-out}
+@media (prefers-reduced-motion:reduce){.anim{animation:none}.tprog i{transition:none}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.two,.opts{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:repeat(3,minmax(0,1fr))}.res b{font-size:19px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12px;font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+<svg class="tile" aria-hidden="true"><defs><pattern id="girih" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.6"><rect x="16" y="16" width="32" height="32"/><rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="6"/><path d="M0 0L10 10M64 0L54 10M0 64L10 54M64 64L54 54"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#girih)"/></svg>
+<div class="wrap"><div class="bar" id="bar"><button class="logo" data-act="home"><i>S</i>So'zMaster</button><span class="sp"></span></div><div id="hero"></div></div>
+</header>
+<main><div class="wrap" id="app"><p>Yuklanmoqda…</p></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// [word(|alt spellings), pos, cefr, ipa, uz, definition, example (*target*), example uz (*target*), collocations, synonyms, mistake (uz)]
+const RAW = {
+edu: { uz: "Ta'lim va akademiya", en: "Education & Academia", c: "#1d3c9e", words: [
+["curriculum","noun","B2","/kəˈrɪkjələm/","o'quv dasturi","all the subjects that are taught in a school or course","The school updated its *curriculum* to include coding.","Maktab dasturlashni kiritish uchun o'z *o'quv dasturini* yangiladi.","national curriculum; core curriculum; design a curriculum","syllabus, programme","Ko'pligi: curricula. 'Curriculum' butun dastur, 'syllabus' esa bitta fan rejasi. Ularni aralashtirmang."],
+["acquire","verb","B2","/əˈkwaɪə(r)/","egallamoq, o'zlashtirmoq","to gain knowledge or a skill through effort or experience","Children *acquire* languages faster than adults.","Bolalar tillarni kattalarga qaraganda tezroq *o'zlashtiradi*.","acquire knowledge; acquire skills; acquire a habit","gain, obtain","'Get knowledge' emas, 'acquire knowledge' deng: IELTSda aniqroq va rasmiyroq. Urg'u ikkinchi bo'g'inda: a-KWIRE."],
+["assess","verb","B2","/əˈses/","baholamoq","to judge the quality, level or value of something","Teachers *assess* students' progress every term.","O'qituvchilar har chorakda o'quvchilarning yutuqlarini *baholaydi*.","assess progress; assess the impact; fairly assess","evaluate, judge","Ikki joyda qo'sh 's': a-ss-e-ss. 'Access' (kirish imkoni) bilan adashtirmang."],
+["compulsory","adj","B2","/kəmˈpʌlsəri/","majburiy","required by a law or rule","Education is *compulsory* until the age of sixteen.","Ta'lim o'n olti yoshgacha *majburiy*.","compulsory education; compulsory subject; make something compulsory","mandatory, obligatory","Ta'lim haqida eng tabiiy birikma 'compulsory education'. 'Compulsive' (o'zini tutolmaydigan) boshqa so'z."],
+["tuition","noun","B2","/tjuˈɪʃn/","o'qish to'lovi; dars berish","money paid for teaching, or the teaching itself","University *tuition* fees have risen sharply.","Universitetdagi *o'qish to'lovlari* keskin oshdi.","tuition fees; private tuition; free tuition","fees, instruction","'Kontrakt puli'ni 'contract money' deb tarjima qilmang. To'g'risi: 'tuition fees'."],
+["undergraduate","noun","B2","/ˌʌndəˈɡrædʒuət/","bakalavriat talabasi","a university student studying for a first degree","Most *undergraduates* live in student dormitories.","Ko'pchilik *bakalavr talabalari* talabalar turar joyida yashaydi.","undergraduate degree; undergraduate course; undergraduate student","student, bachelor's student","'Bachelor student' kam ishlatiladi; 'undergraduate' deng. Magistrant esa 'postgraduate'."],
+["scholarship","noun","B2","/ˈskɒləʃɪp/","grant (o'qish uchun)","money given to a student to pay for their studies","He won a full *scholarship* to study in Korea.","U Koreyada o'qish uchun to'liq *grant* yutib oldi.","win a scholarship; full scholarship; apply for a scholarship","grant, bursary","'Davlat granti asosida o'qiyman' = 'I study on a state scholarship'. Inglizcha 'grant' ko'proq tadqiqot mablag'i uchun."],
+["thesis","noun","C1","/ˈθiːsɪs/","dissertatsiya, bitiruv ishi","a long piece of writing based on research for a university degree","She spent a year writing her master's *thesis*.","U magistrlik *dissertatsiyasini* yozishga bir yil sarfladi.","write a thesis; defend a thesis; master's thesis","dissertation","'th' tovushi /θ/: 's' ham, 't' ham emas, tilni tishlar orasiga qo'ying. Ko'pligi: theses /ˈθiːsiːz/."],
+["plagiarism","noun","C1","/ˈpleɪdʒərɪzəm/","plagiat, ko'chirmachilik","copying someone else's work and presenting it as your own","Universities use software to detect *plagiarism*.","Universitetlar *plagiatni* aniqlash uchun dasturlardan foydalanadi.","detect plagiarism; accuse of plagiarism; avoid plagiarism","copying, cheating","Talaffuzi 'plagiat' emas, /ˈpleɪdʒərɪzəm/ 'pleyjarizm'. Fe'li: plagiarise."],
+["literacy","noun","B2","/ˈlɪtərəsi/","savodxonlik","the ability to read and write","Digital *literacy* is now as important as reading and writing.","Bugungi kunda raqamli *savodxonlik* o'qish va yozish kabi muhim.","literacy rate; digital literacy; financial literacy","reading ability, competence","Savodli = literate, savodsiz = illiterate. 'Computer literate' (kompyuterni yaxshi biladigan) ham ishlatiladi."],
+["enrol|enroll","verb","B2","/ɪnˈrəʊl/","o'qishga yozilmoq","to officially join a course, school or university","Thousands of students *enrol* in online courses each year.","Har yili minglab talabalar onlayn kurslarga *yoziladi*.","enrol in a course; enrol at a university; enrolment rate","register, sign up","Predlog shart: 'enrol in a course', 'enrol at a university'. 'Enrol a course' xato. AmE yozuvi: enroll."],
+["diligent","adj","C1","/ˈdɪlɪdʒənt/","tirishqoq","working hard and carefully","*Diligent* students review their notes every evening.","*Tirishqoq* talabalar har kuni kechqurun konspektlarini takrorlaydi.","diligent student; diligent work; diligent effort","hard-working, conscientious","'Hard-working' oddiyroq; insho uchun 'diligent' kuchliroq so'z. Urg'u boshida: DI-li-gent."],
+["rote learning","noun","C1","/ˌrəʊt ˈlɜːnɪŋ/","yodlab o'rganish (tushunmasdan)","learning by repeating facts without understanding them","Critics say *rote learning* kills creativity.","Tanqidchilar *yodlab o'rganish* ijodkorlikni so'ndiradi, deyishadi.","rely on rote learning; learn by rote; rote memorisation","memorisation, cramming","'Learn by heart' (yod olish) ijobiy; 'rote learning' esa ma'noni tushunmay yodlash, ko'pincha salbiy."],
+["pedagogy","noun","C1","/ˈpedəɡɒdʒi/","pedagogika, o'qitish usullari","the methods and practice of teaching","Modern *pedagogy* puts the learner at the centre.","Zamonaviy *pedagogika* o'quvchini markazga qo'yadi.","modern pedagogy; effective pedagogy; pedagogical approach","teaching methods, didactics","Talaffuz: /ˈpedəɡɒdʒi/, oxiri 'godji'. Kundalik nutqda 'teaching methods' tabiiyroq."],
+["vocational","adj","C1","/vəʊˈkeɪʃənl/","kasbiy, kasb-hunar","connected with the skills needed for a particular job","*Vocational* training helps young people find jobs quickly.","*Kasbiy* ta'lim yoshlarga tezda ish topishga yordam beradi.","vocational training; vocational school; vocational skills","professional, practical","Kasb-hunar kolleji = 'vocational college'. 'Vacation' (ta'til) bilan adashtirmang."]
+]},
+tech: { uz: "Texnologiya va innovatsiya", en: "Technology & Innovation", c: "#0e8f87", words: [
+["breakthrough","noun","B2","/ˈbreɪkθruː/","katta yutuq, kashfiyot","an important new discovery or development","Scientists have made a major *breakthrough* in battery technology.","Olimlar batareya texnologiyasida katta *yutuqqa* erishdi.","make a breakthrough; major breakthrough; scientific breakthrough","discovery, advance","'Make a breakthrough' deyiladi, 'do a breakthrough' emas."],
+["cutting-edge","adj","C1","/ˌkʌtɪŋ ˈedʒ/","eng zamonaviy, ilg'or","the newest and most advanced","The lab is equipped with *cutting-edge* equipment.","Laboratoriya *eng zamonaviy* uskunalar bilan jihozlangan.","cutting-edge technology; cutting-edge research; at the cutting edge of","state-of-the-art, advanced","Ot oldidan chiziqcha bilan: 'cutting-edge technology'; lekin 'at the cutting edge' chiziqchasiz."],
+["obsolete","adj","C1","/ˈɒbsəliːt/","eskirgan","no longer used because something newer exists","Smartphones have made many devices *obsolete*.","Smartfonlar ko'plab qurilmalarni *eskirgan* qilib qo'ydi.","become obsolete; render something obsolete; obsolete technology","outdated, out of date","Odam yoki kiyim uchun 'old-fashioned', texnologiya uchun 'obsolete'. 'Old technology' oddiy, 'obsolete technology' akademik."],
+["innovative","adj","B2","/ˈɪnəveɪtɪv/","innovatsion, yangilikka asoslangan","using new methods or ideas","The company is famous for its *innovative* products.","Kompaniya o'zining *innovatsion* mahsulotlari bilan mashhur.","innovative approach; innovative solution; highly innovative","original, inventive","Urg'u birinchi bo'g'inda: IN-no-va-tive. 'Innovational' degan so'z yasamang."],
+["automation","noun","B2","/ˌɔːtəˈmeɪʃn/","avtomatlashtirish","the use of machines and computers to do work instead of people","*Automation* could replace millions of factory jobs.","*Avtomatlashtirish* millionlab zavod ish o'rinlarini egallashi mumkin.","increased automation; workplace automation; automation of tasks","mechanisation, computerisation","Fe'li 'automate' (avtomatlashtirmoq). 'Automatize' deyilmaydi."],
+["device","noun","B2","/dɪˈvaɪs/","qurilma","a machine or tool made for a particular purpose","Most teenagers spend hours on their *devices* every day.","Ko'pchilik o'smirlar har kuni *qurilmalarida* soatlab vaqt o'tkazadi.","electronic device; mobile device; portable device","gadget, appliance","'Device' (ot, /s/) va 'devise' (fe'l: o'ylab topmoq, /z/) har xil so'zlar."],
+["user-friendly","adj","B2","/ˌjuːzə ˈfrendli/","foydalanishga qulay","easy for people to use and understand","The new banking app is simple and *user-friendly*.","Yangi bank ilovasi oddiy va *foydalanishga qulay*.","user-friendly interface; user-friendly design; make something user-friendly","easy to use, intuitive","Ilovani 'comfortable' demang: 'comfortable' faqat jismoniy qulaylik (stul, kiyim). Ilova uchun 'user-friendly' yoki 'convenient'."],
+["artificial intelligence","noun","B2","/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/","sun'iy intellekt","computer systems that can do tasks that normally need human intelligence","*Artificial intelligence* is changing how we learn languages.","*Sun'iy intellekt* tillarni o'rganish usulimizni o'zgartirmoqda.","develop artificial intelligence; advances in artificial intelligence; AI-powered","AI, machine intelligence","Odatda artiklsiz: 'Artificial intelligence is…'. 'The artificial intelligence is…' noto'g'ri."],
+["cybersecurity","noun","C1","/ˌsaɪbəsɪˈkjʊərəti/","kiberxavfsizlik","protecting computers and networks from attacks","Banks invest heavily in *cybersecurity*.","Banklar *kiberxavfsizlikka* katta mablag' sarflaydi.","cybersecurity threat; improve cybersecurity; cybersecurity expert","online security, data protection","Sanalmaydigan ot: 'a cybersecurity' demang. 'Cyber' /saɪbə/ deb o'qiladi, 'kiber' emas."],
+["surveillance","noun","C1","/səˈveɪləns/","kuzatuv, nazorat","the careful watching of people, often by police or the government","Cities are installing more *surveillance* cameras.","Shaharlar ko'proq *kuzatuv* kameralarini o'rnatmoqda.","surveillance cameras; under surveillance; mass surveillance","monitoring, observation","Imlosi qiyin: sur-VEIL-lance, qo'sh 'l'. Talaffuz: /səˈveɪləns/."],
+["gadget","noun","B2","/ˈɡædʒɪt/","gadjet, kichik qurilma","a small, clever and useful piece of technology","My brother buys every new *gadget* that comes out.","Akam chiqqan har bir yangi *gadjetni* sotib oladi.","latest gadget; electronic gadget; kitchen gadget","device, tool","'Gadget' kichik, qiziqarli buyum. Jiddiy matnda 'device' so'zi afzal."],
+["digital divide","noun","C1","/ˌdɪdʒɪtl dɪˈvaɪd/","raqamli tengsizlik","the gap between people who have access to technology and those who do not","The *digital divide* between cities and villages is still wide.","Shahar va qishloqlar o'rtasidagi *raqamli tengsizlik* hali ham katta.","bridge the digital divide; widen the digital divide; close the digital divide","technology gap","IELTS Writing Task 2 uchun foydali ibora. 'Digital difference' deyilmaydi."],
+["upgrade","verb","B2","/ˌʌpˈɡreɪd/","yangilamoq, takomillashtirmoq","to improve something or replace it with a better version","We need to *upgrade* the school's computers.","Biz maktab kompyuterlarini *yangilashimiz* kerak.","upgrade software; upgrade to a newer model; system upgrade","improve, modernise","'Update' dasturiy yangilanish, 'upgrade' yaxshiroq versiyaga o'tish. Fe'lda urg'u oxirida: up-GRADE."],
+["addictive","adj","B2","/əˈdɪktɪv/","o'ziga qaram qiladigan","making people want to keep doing or using it","Social media apps are designed to be *addictive*.","Ijtimoiy tarmoq ilovalari *o'ziga qaram qiladigan* qilib yaratilgan.","highly addictive; addictive game; addictive nature","habit-forming, compulsive","'Addictive' narsaga (o'yin qaram qiladi), 'addicted' odamga: 'I am addicted to my phone'."],
+["disruptive","adj","C1","/dɪsˈrʌptɪv/","tub o'zgarish yasovchi; tartibni buzuvchi","completely changing an industry, or causing trouble","Ride-hailing apps were a *disruptive* force in the taxi industry.","Taksi chaqirish ilovalari taksi sohasida *tub o'zgarish yasovchi* kuch bo'ldi.","disruptive technology; disruptive innovation; disruptive behaviour","revolutionary, game-changing","Ikki ma'nosi bor: biznesda ijobiy (tub o'zgarish), sinfda salbiy ('disruptive behaviour' darsni buzish)."]
+]},
+env: { uz: "Atrof-muhit va iqlim", en: "Environment & Climate Change", c: "#3b8a3e", words: [
+["emission","noun","B2","/iˈmɪʃn/","chiqindi gaz, chiqarilish","gas or other substance sent into the air","Cars are a major source of carbon *emissions*.","Avtomobillar uglerod *chiqindilarining* asosiy manbaidir.","carbon emissions; reduce emissions; greenhouse gas emissions","discharge, release","Gaz chiqindisi 'emissions', qattiq chiqindi 'waste'. Ularni almashtirmang."],
+["deforestation","noun","B2","/diːˌfɒrɪˈsteɪʃn/","o'rmonlarni kesish","cutting down large areas of forest","*Deforestation* destroys the homes of countless animals.","*O'rmonlarni kesish* son-sanoqsiz hayvonlarning makonini yo'q qiladi.","tackle deforestation; rapid deforestation; cause deforestation","forest clearing, logging","Sanalmaydigan ot: 'a deforestation' demang. Teskarisi: reforestation."],
+["sustainable","adj","B2","/səˈsteɪnəbl/","barqaror (tabiatga zarar bermaydigan)","able to continue without harming the environment","We need more *sustainable* ways of producing food.","Bizga oziq-ovqat ishlab chiqarishning ko'proq *barqaror* usullari kerak.","sustainable development; sustainable energy; environmentally sustainable","eco-friendly, green","O'zbekcha 'barqaror' ikki ma'noli! 'Stable' = o'zgarmas; 'sustainable' = tabiatga zarar bermay uzoq davom eta oladigan."],
+["renewable","adj","B2","/rɪˈnjuːəbl/","qayta tiklanadigan","able to be replaced naturally, like sun or wind energy","Uzbekistan is building large solar plants to produce more *renewable* energy.","O'zbekiston ko'proq *qayta tiklanadigan* energiya ishlab chiqarish uchun yirik quyosh stansiyalarini qurmoqda.","renewable energy; renewable resources; renewable sources","green, sustainable","'Renewable energy' to'liq ibora; ot sifatida 'renewables' ham ishlatiladi. 'Restorable energy' demang."],
+["drought","noun","B2","/draʊt/","qurg'oqchilik","a long period with little or no rain","The farmers lost their harvest because of a severe *drought*.","Fermerlar kuchli *qurg'oqchilik* tufayli hosilini yo'qotdi.","severe drought; prolonged drought; suffer from drought","dry spell","Talaffuz /draʊt/ 'draut'; 'gh' o'qilmaydi. 'Drot' yoki 'drout' emas."],
+["contaminate","verb","C1","/kənˈtæmɪneɪt/","ifloslantirmoq, zaharlamoq","to make something dirty or harmful by adding a dangerous substance","Factory waste can *contaminate* drinking water.","Zavod chiqindilari ichimlik suvini *ifloslantirishi* mumkin.","contaminate water; contaminated soil; heavily contaminated","pollute, poison","'Pollute' umumiy (havo, shahar), 'contaminate' suv yoki ovqatga zararli modda aralashishi."],
+["biodiversity","noun","C1","/ˌbaɪəʊdaɪˈvɜːsəti/","biologik xilma-xillik","the variety of plants and animals in an area","Climate change is a serious threat to *biodiversity*.","Iqlim o'zgarishi *biologik xilma-xillik* uchun jiddiy tahdid.","protect biodiversity; loss of biodiversity; rich biodiversity","variety of life","Artiklsiz ishlatiladi: 'protect biodiversity'. Urg'u: bio-di-VER-si-ty."],
+["carbon footprint","noun","B2","/ˌkɑːbən ˈfʊtprɪnt/","uglerod izi","the amount of carbon dioxide a person or activity produces","Flying less is an easy way to reduce your *carbon footprint*.","Kamroq samolyotda uchish *uglerod izingizni* kamaytirishning oson yo'li.","reduce your carbon footprint; large carbon footprint; measure a carbon footprint","environmental impact","'Carbon trace' demang, to'g'ri ibora 'carbon footprint'. Fe'llari: reduce, cut, shrink."],
+["endangered","adj","B2","/ɪnˈdeɪndʒəd/","yo'qolib ketish xavfi ostidagi","at risk of disappearing completely","Many *endangered* species live only in tropical forests.","*Yo'qolib ketish xavfi ostidagi* ko'plab turlar faqat tropik o'rmonlarda yashaydi.","endangered species; critically endangered; endangered animals","threatened, at risk","'Endangered' = xavf ostidagi; 'dangerous' = xavfli. 'Dangerous animals' butunlay boshqa ma'no!"],
+["mitigate","verb","C1","/ˈmɪtɪɡeɪt/","yumshatmoq, kamaytirmoq","to make something bad less serious or harmful","Planting trees can help *mitigate* the effects of climate change.","Daraxt ekish iqlim o'zgarishi oqibatlarini *yumshatishga* yordam beradi.","mitigate the effects; mitigate risks; mitigate damage","reduce, alleviate","Muammoning o'zini emas, oqibatini yumshatadi: 'mitigate the impact'. 'Militate' bilan adashtirmang."],
+["scarcity","noun","C1","/ˈskeəsəti/","tanqislik","a situation where there is not enough of something","Water *scarcity* is a growing problem in Central Asia.","Markaziy Osiyoda suv *tanqisligi* kuchayib borayotgan muammo.","water scarcity; scarcity of resources; food scarcity","shortage, lack","'Deficit' asosan moliyaviy (budget deficit). Suv, oziq-ovqat uchun 'scarcity' yoki 'shortage' deng."],
+["recycle","verb","B2","/ˌriːˈsaɪkl/","qayta ishlamoq","to treat used things so they can be made into something new","In many countries people *recycle* plastic, glass and paper.","Ko'p mamlakatlarda odamlar plastik, shisha va qog'ozni *qayta ishlashga topshiradi*.","recycle waste; recycled paper; recycling bin","reprocess, reuse","'Reuse' o'zgartirmasdan qayta foydalanish; 'recycle' qayta ishlab, yangi mahsulot yasash."],
+["greenhouse effect","noun","B2","/ˈɡriːnhaʊs ɪˌfekt/","issiqxona effekti","the warming of the Earth because gases trap heat in the atmosphere","The *greenhouse effect* traps heat in the Earth's atmosphere.","*Issiqxona effekti* Yer atmosferasida issiqlikni ushlab qoladi.","greenhouse gases; intensify the greenhouse effect; greenhouse gas emissions","global warming (related)","Doim 'the' bilan: 'the greenhouse effect'. 'Greenhouse gases' (CO₂, metan) alohida birikma."],
+["degrade","verb","C1","/dɪˈɡreɪd/","yomonlashtirmoq, yaroqsiz holga keltirmoq","to damage something so its quality becomes worse","Overgrazing can *degrade* farmland for decades.","Haddan tashqari mol boqish ekin yerlarini o'nlab yillarga *yaroqsiz holga keltirishi* mumkin.","degrade the environment; land degradation; environmentally degraded","damage, deteriorate","Ot shakli 'degradation' juda ko'p uchraydi: 'soil degradation'. Odamga nisbatan 'degrade' kamsitmoq degani."],
+["conservation","noun","B2","/ˌkɒnsəˈveɪʃn/","muhofaza qilish, asrash","the protection of nature, animals and natural resources","Wildlife *conservation* requires international cooperation.","Yovvoyi tabiatni *muhofaza qilish* xalqaro hamkorlikni talab qiladi.","wildlife conservation; energy conservation; conservation efforts","protection, preservation","'Konserva' bilan aloqasi yo'q! Konserva = 'canned food'. 'Conservative' esa siyosiy atama."]
+]},
+health: { uz: "Sog'liq va tibbiyot", en: "Health & Medicine", c: "#c2410c", words: [
+["sedentary","adj","C1","/ˈsedntri/","kam harakatli","involving a lot of sitting and little exercise","A *sedentary* lifestyle increases the risk of heart disease.","*Kam harakatli* turmush tarzi yurak kasalliklari xavfini oshiradi.","sedentary lifestyle; sedentary job; sedentary behaviour","inactive, desk-bound","'Lazy lifestyle' emas, akademik matnda 'sedentary lifestyle'. 'O'troq xalq' ma'nosida ham ishlatiladi."],
+["obesity","noun","B2","/əʊˈbiːsəti/","semizlik","the condition of being very overweight in a way that is unhealthy","Childhood *obesity* is rising in many countries.","Ko'p mamlakatlarda bolalar *semizligi* ortib bormoqda.","childhood obesity; obesity rates; tackle obesity","being overweight","Odamga sifat: 'obese'. Rasmiy matnda 'fatness' emas, 'obesity'."],
+["symptom","noun","B2","/ˈsɪmptəm/","alomat, belgi","a sign that someone has an illness","Fever and cough are common *symptoms* of flu.","Isitma va yo'tal grippning keng tarqalgan *alomatlari*.","common symptoms; show symptoms; relieve symptoms","sign, indication","'p' deyarli eshitilmaydi: /ˈsɪmtəm/. Kasallik 'of' bilan: 'symptoms of flu'."],
+["diagnose","verb","B2","/ˈdaɪəɡnəʊz/","tashxis qo'ymoq","to find out what illness someone has","He was *diagnosed* with diabetes last year.","O'tgan yili unga qandli diabet *tashxisi qo'yildi*.","be diagnosed with; diagnose a disease; correctly diagnose","identify, detect","'The doctor diagnosed him diabetes' xato. To'g'risi: 'diagnosed him with diabetes' yoki 'He was diagnosed with…'."],
+["prevention","noun","B2","/prɪˈvenʃn/","oldini olish, profilaktika","stopping something bad from happening","*Prevention* is better than cure.","*Oldini olish* davolashdan yaxshiroq.","disease prevention; crime prevention; prevention of","avoidance, protection","'Profilaktika' so'zini to'g'ridan-to'g'ri ishlatmang: 'prevention' yoki 'preventive care'. Fe'li: prevent someone FROM doing."],
+["epidemic","noun","C1","/ˌepɪˈdemɪk/","epidemiya","a disease that spreads quickly to many people in one area","Health officials warn of an *epidemic* of diabetes.","Sog'liqni saqlash mutaxassislari diabet *epidemiyasi* haqida ogohlantirmoqda.","flu epidemic; obesity epidemic; outbreak of an epidemic","outbreak","'Epidemic' bir hudud yoki mamlakatda, 'pandemic' butun dunyoda. Urg'u: epi-DE-mic."],
+["immune","adj","B2","/ɪˈmjuːn/","immun, chidamli","protected against a disease","Vaccines help your *immune* system fight infection.","Vaksinalar *immun* tizimingizga infeksiyaga qarshi kurashishda yordam beradi.","immune system; immune to; boost the immune system","resistant, protected","Immunitet = 'immunity' (ot). 'Immunity system' demang, to'g'risi 'immune system'."],
+["chronic","adj","C1","/ˈkrɒnɪk/","surunkali","lasting for a long time, especially an illness","Millions of people live with *chronic* back pain.","Millionlab odamlar *surunkali* bel og'rig'i bilan yashaydi.","chronic disease; chronic pain; chronic illness","long-term, persistent","'ch' bu yerda /k/: 'kronik'. Teskarisi: 'acute' (o'tkir)."],
+["nutrition","noun","B2","/njuˈtrɪʃn/","ovqatlanish, oziqlanish","the food you eat and how it affects your health","Good *nutrition* is essential for children's development.","To'g'ri *ovqatlanish* bolalar rivojlanishi uchun juda muhim.","good nutrition; poor nutrition; nutrition facts","diet, nourishment","'Nutrients' = oziq moddalar (vitamin, oqsil). 'Healthy nutrition' o'rniga 'a healthy diet' tabiiyroq."],
+["well-being|wellbeing","noun","B2","/ˌwel ˈbiːɪŋ/","farovonlik, sog'lom holat","the state of feeling healthy and happy","Regular exercise improves both physical and mental *well-being*.","Muntazam mashqlar ham jismoniy, ham ruhiy *sog'lom holatni* yaxshilaydi.","mental well-being; sense of well-being; improve well-being","welfare, health","Chiziqcha bilan yoziladi (yoki wellbeing). Sanalmaydi: 'a well-being' demang."],
+["side effect","noun","B2","/ˈsaɪd ɪˌfekt/","nojo'ya ta'sir","an extra, usually bad, effect of a medicine","Headaches are a common *side effect* of this medicine.","Bosh og'rig'i bu dorining keng tarqalgan *nojo'ya ta'siri*.","serious side effects; cause side effects; possible side effects","adverse reaction","'Side affect' imlo xatosi: 'effect' ot, 'affect' fe'l."],
+["vaccinate","verb","B2","/ˈvæksɪneɪt/","emlamoq","to give someone a vaccine to protect them from a disease","Parents should *vaccinate* their children against measles.","Ota-onalar farzandlarini qizamiqqa qarshi *emlatishlari* kerak.","vaccinate against; fully vaccinated; vaccination programme","immunise, inoculate","'Do a vaccine' demang: 'get vaccinated' yoki 'have a vaccination'. Kasallik 'against' bilan."],
+["contagious","adj","C1","/kənˈteɪdʒəs/","yuqumli","spreading easily from one person to another","Chickenpox is highly *contagious*.","Suvchechak juda *yuqumli*.","highly contagious; contagious disease; contagious laughter","infectious, catching","Ko'chma ma'noda ham ishlatiladi: 'Her smile is contagious' (kulgisi yuqumli)."],
+["recovery","noun","B2","/rɪˈkʌvəri/","sog'ayish, tiklanish","the process of becoming healthy again","She made a full *recovery* after the operation.","Operatsiyadan keyin u to'liq *sog'ayib ketdi*.","make a full recovery; speedy recovery; recovery from","healing, recuperation","'Make a recovery' deyiladi. Iqtisodda ham: 'economic recovery' (iqtisodiy tiklanish)."],
+["hygiene","noun","B2","/ˈhaɪdʒiːn/","gigiyena, tozalik","keeping yourself and your surroundings clean to stay healthy","Good *hygiene* helps stop the spread of disease.","Yaxshi *gigiyena* kasallik tarqalishini to'xtatishga yordam beradi.","personal hygiene; poor hygiene; dental hygiene","cleanliness, sanitation","Talaffuz 'gigiyena' emas, /ˈhaɪdʒiːn/ 'xaydjin'. Imlo: hy-gi-ene."]
+]},
+work: { uz: "Iqtisodiyot va ish", en: "Economy & Work", c: "#7c3aed", words: [
+["unemployment","noun","B2","/ˌʌnɪmˈplɔɪmənt/","ishsizlik","the situation when people who want to work have no job","Youth *unemployment* remains a serious challenge.","Yoshlar *ishsizligi* jiddiy muammo bo'lib qolmoqda.","unemployment rate; high unemployment; youth unemployment","joblessness","Ishsizlar = 'the unemployed'. Odamga sifat: 'unemployed' (rasmiy) yoki 'jobless'."],
+["inflation","noun","B2","/ɪnˈfleɪʃn/","inflyatsiya","a general rise in prices over time","High *inflation* makes everyday goods more expensive.","Yuqori *inflyatsiya* kundalik mahsulotlarni qimmatlashtiradi.","rate of inflation; high inflation; control inflation","rising prices","'Inflation is rising/falling' deng. 'Inflation is growing up' xato."],
+["revenue","noun","C1","/ˈrevənjuː/","tushum, daromad","money that a company or government receives","Tourism brings in significant *revenue* for Samarkand.","Turizm Samarqandga katta *daromad* keltiradi.","generate revenue; tax revenue; annual revenue","income, earnings","'Revenue' kompaniya yoki davlat tushumi; shaxsiy maosh 'salary'. 'Profit' esa xarajatlardan keyingi foyda."],
+["entrepreneur","noun","B2","/ˌɒntrəprəˈnɜː(r)/","tadbirkor","a person who starts their own business","Young *entrepreneurs* are opening IT startups in Tashkent.","Yosh *tadbirkorlar* Toshkentda IT startaplar ochmoqda.","successful entrepreneur; young entrepreneur; social entrepreneur","business owner, founder","Imlosi qiyin: en-tre-pre-neur. 'Businessman' o'rniga neytral 'entrepreneur' yoki 'businessperson' afzal."],
+["lucrative","adj","C1","/ˈluːkrətɪv/","daromadli, foydali","making a lot of money","Software development is a *lucrative* career.","Dasturiy ta'minot yaratish *daromadli* kasb.","lucrative career; lucrative business; lucrative contract","profitable, well-paid","Kasb haqida 'profitable job' emas: 'a lucrative career' yoki 'a well-paid job'."],
+["recession","noun","C1","/rɪˈseʃn/","iqtisodiy tanazzul, retsessiya","a period when a country's economy is weak and shrinking","Many people lost their jobs during the *recession*.","*Iqtisodiy tanazzul* paytida ko'p odamlar ishini yo'qotdi.","economic recession; go into recession; global recession","downturn, slump","'Go into / fall into recession' artiklsiz ishlatiladi. 'Crisis' bilan bir xil emas."],
+["workforce","noun","B2","/ˈwɜːkfɔːs/","ishchi kuchi, xodimlar","all the people who work in a company or country","The company plans to expand its *workforce* next year.","Kompaniya kelasi yili *xodimlar* sonini oshirishni rejalashtirmoqda.","skilled workforce; expand the workforce; join the workforce","staff, labour force","Bitta so'z: workforce. 'Ishchi kuchi'ni so'zma-so'z 'work power' deb tarjima qilmang."],
+["negotiate","verb","B2","/nɪˈɡəʊʃieɪt/","muzokara olib bormoq, kelishmoq","to discuss something to reach an agreement","Always try to *negotiate* a higher salary when you get a job offer.","Ish taklifini olganingizda doim yuqoriroq maosh uchun *kelishishga* harakat qiling.","negotiate a deal; negotiate a salary; negotiate with","bargain, discuss terms","'Negotiate with someone' deyiladi. Bozordagi savdolashish esa 'haggle'."],
+["promotion","noun","B2","/prəˈməʊʃn/","lavozimga ko'tarilish","a move to a higher position at work","After three years, she finally got a *promotion*.","Uch yildan so'ng u nihoyat *lavozimga ko'tarildi*.","get a promotion; deserve a promotion; sales promotion","advancement, step up","Ikki ma'noli: lavozim ko'tarilishi va reklama aksiyasi. 'Get a promotion' yoki 'be promoted'."],
+["outsource","verb","C1","/ˈaʊtsɔːs/","tashqi ijrochiga topshirmoq","to pay another company to do work instead of doing it yourself","Many companies *outsource* customer service to other countries.","Ko'plab kompaniyalar mijozlarga xizmat ko'rsatishni boshqa mamlakatlarga *topshiradi*.","outsource jobs; outsource production; outsourcing company","subcontract, contract out","Tuzilma: 'outsource something to someone': 'outsource IT support to India'."],
+["deadline","noun","B2","/ˈdedlaɪn/","oxirgi muddat","the time by which something must be finished","The *deadline* for applications is 1 March.","Arizalar uchun *oxirgi muddat* 1-mart.","meet a deadline; miss a deadline; tight deadline","time limit, due date","Muddatga ulgurmoq = 'meet a deadline'. 'Catch a deadline' demang."],
+["labour market|labor market","noun","C1","/ˈleɪbə ˌmɑːkɪt/","mehnat bozori","the supply of workers and jobs in a country","Graduates are entering a very competitive *labour market*.","Bitiruvchilar juda raqobatli *mehnat bozoriga* kirib kelmoqda.","enter the labour market; flexible labour market; labour market demand","job market","BrE 'labour', AmE 'labor'. 'Work market' deyilmaydi."],
+["invest","verb","B2","/ɪnˈvest/","sarmoya kiritmoq","to put money, time or effort into something to get a benefit","The government plans to *invest* more in education.","Hukumat ta'limga ko'proq *sarmoya kiritishni* rejalashtirmoqda.","invest in; invest heavily; invest time","fund, put money into","Doim 'in' bilan: 'invest in education'. 'Invest to' xato."],
+["productivity","noun","B2","/ˌprɒdʌkˈtɪvəti/","unumdorlik, samaradorlik","how much work is done in a period of time","Working from home can increase *productivity*.","Uydan ishlash *unumdorlikni* oshirishi mumkin.","increase productivity; boost productivity; low productivity","efficiency, output","'Productiveness' deyilmaydi. 'Productivity' vaqt birligidagi ish hajmi."],
+["freelance","adj","B2","/ˈfriːlɑːns/","mustaqil (frilans)","working for different clients rather than one employer","He works as a *freelance* designer for clients abroad.","U chet eldagi mijozlar uchun *frilans* dizayner bo'lib ishlaydi.","freelance work; work freelance; freelance writer","self-employed, independent","Odam 'freelancer', sifat 'freelance': 'a freelance designer'. 'A freelancer designer' xato."]
+]},
+soc: { uz: "Jamiyat va madaniyat", en: "Society & Culture", c: "#b4232f", words: [
+["heritage","noun","B2","/ˈherɪtɪdʒ/","meros (madaniy)","traditions, buildings and culture passed down from the past","Bukhara's old city is part of the world's cultural *heritage*.","Buxoroning qadimiy shahri jahon madaniy *merosining* bir qismi.","cultural heritage; national heritage; World Heritage Site","legacy, tradition","Madaniy meros 'heritage'; pul yoki mulk merosi 'inheritance'. Ularni aralashtirmang."],
+["diversity","noun","B2","/daɪˈvɜːsəti/","xilma-xillik","a wide range of different people or things","Tashkent is known for its ethnic *diversity*.","Toshkent o'zining etnik *xilma-xilligi* bilan tanilgan.","cultural diversity; ethnic diversity; promote diversity","variety, range","'Many diversity' xato; 'great diversity' yoki 'a lot of diversity' deng."],
+["assimilate","verb","C1","/əˈsɪməleɪt/","singishmoq, moslashmoq","to become part of a new group or culture","Immigrants often find it hard to *assimilate* into a new culture.","Muhojirlar ko'pincha yangi madaniyatga *singishib ketishda* qiynaladi.","assimilate into; fully assimilated; assimilate information","integrate, adapt","'Into' bilan: 'assimilate into society'. Ikkinchi ma'nosi: ma'lumotni o'zlashtirmoq."],
+["generation gap","noun","B2","/ˌdʒenəˈreɪʃn ɡæp/","avlodlar o'rtasidagi tafovut","differences in ideas and values between young and old people","Smartphones have widened the *generation gap* in many families.","Smartfonlar ko'plab oilalarda *avlodlar o'rtasidagi tafovutni* kuchaytirdi.","bridge the generation gap; widen the generation gap","age divide","'Age gap' ikki odam yoshi farqi; 'generation gap' qarashlar farqi."],
+["urbanisation|urbanization","noun","C1","/ˌɜːbənaɪˈzeɪʃn/","shaharlashuv, urbanizatsiya","the growth of towns as people move from the countryside","Rapid *urbanisation* puts pressure on housing and transport.","Tez *shaharlashuv* uy-joy va transportga bosim o'tkazadi.","rapid urbanisation; process of urbanisation","city growth","BrE -isation, AmE -ization: ikkalasi to'g'ri, lekin bitta matnda bir xil yozing."],
+["stereotype","noun","B2","/ˈsteriətaɪp/","stereotip, qolip fikr","a fixed, often unfair, idea about a group of people","Films often reinforce negative *stereotypes* about women.","Filmlar ko'pincha ayollar haqidagi salbiy *stereotiplarni* kuchaytiradi.","negative stereotype; reinforce stereotypes; challenge stereotypes","cliché, generalisation","Talaffuz /ˈsteriətaɪp/ 'steriotayp'. Fe'li ham bor: 'to stereotype someone'."],
+["hospitality","noun","B2","/ˌhɒspɪˈtæləti/","mehmondo'stlik","being friendly and generous to guests","Uzbek *hospitality* is famous all over the world.","O'zbek *mehmondo'stligi* butun dunyoga mashhur.","warm hospitality; hospitality industry; show hospitality","friendliness, warmth","Sifati 'hospitable'. 'Hospital' bilan aloqasi yo'q. 'Hospitality industry' mehmonxona-restoran sohasi."],
+["inequality","noun","B2","/ˌɪnɪˈkwɒləti/","tengsizlik","an unfair difference between groups in society","Education can reduce social *inequality*.","Ta'lim ijtimoiy *tengsizlikni* kamaytirishi mumkin.","income inequality; gender inequality; social inequality","disparity, imbalance","'Unequality' degan so'z yo'q, faqat 'inequality'."],
+["norm","noun","C1","/nɔːm/","me'yor, odatiy hol","a usual or accepted way of behaving","In Uzbekistan it is the *norm* for several generations to live together.","O'zbekistonda bir necha avlodning birga yashashi *odatiy hol*.","social norms; cultural norms; the norm","standard, convention","'Social norms' jamiyatning yozilmagan qoidalari. 'It's normal' o'rniga 'It's the norm' akademikroq."],
+["migrate","verb","B2","/maɪˈɡreɪt/","ko'chib o'tmoq","to move to another place to live or work","Many young people *migrate* to big cities in search of work.","Ko'plab yoshlar ish qidirib katta shaharlarga *ko'chib o'tadi*.","migrate to; migrate from; mass migration","move, relocate","'Emigrate' o'z mamlakatidan chiqish, 'immigrate' boshqa mamlakatga kirish, 'migrate' umumiy (qushlar uchun ham)."],
+["prejudice","noun","C1","/ˈpredʒudɪs/","g'araz, oldindan shakllangan salbiy fikr","an unfair opinion about someone formed without knowing them","We must fight racial *prejudice* in all its forms.","Biz irqiy *g'arazning* barcha shakllariga qarshi kurashishimiz kerak.","racial prejudice; prejudice against; overcome prejudice","bias, bigotry","'Prejudice against' bilan. 'Discrimination' harakat, 'prejudice' fikr yoki his."],
+["etiquette","noun","C1","/ˈetɪket/","odob qoidalari, etiket","the rules of polite behaviour","Taking off your shoes before entering a home is basic *etiquette* here.","Uyga kirishdan oldin oyoq kiyimni yechish bu yerda oddiy *odob qoidasi*.","social etiquette; business etiquette; table etiquette","manners, protocol","Talaffuz /ˈetɪket/. O'zbekcha 'etiketka' (yorliq) inglizcha 'label'."],
+["globalisation|globalization","noun","C1","/ˌɡləʊbəlaɪˈzeɪʃn/","globallashuv","the process of countries becoming more connected through trade and culture","*Globalisation* has made foreign brands common in local shops.","*Globallashuv* xorijiy brendlarni mahalliy do'konlarda odatiy holga keltirdi.","effects of globalisation; economic globalisation; cultural globalisation","internationalisation","Artiklsiz: 'Globalisation has…'. BrE -isation, AmE -ization."],
+["volunteer","verb","B2","/ˌvɒlənˈtɪə(r)/","ko'ngilli bo'lib ishlamoq","to offer to help or work without being paid","Students *volunteer* at local orphanages during the holidays.","Talabalar ta'til paytida mehribonlik uylarida *ko'ngilli bo'lib ishlaydi*.","volunteer at; volunteer work; volunteer to do","help out, offer","'Volunteer' ham ot, ham fe'l. 'Do volunteer' emas: 'do volunteer work' yoki shunchaki 'volunteer'."],
+["cohesion","noun","C1","/kəʊˈhiːʒn/","birdamlik, jipslik","the state of a group being united and working together","Mahalla events strengthen social *cohesion* in Uzbek neighbourhoods.","Mahalla tadbirlari o'zbek mahallalarida ijtimoiy *birdamlikni* mustahkamlaydi.","social cohesion; community cohesion; strengthen cohesion","unity, solidarity","Asosan 'social cohesion' iborasida ishlatiladi. Kundalik nutqda 'unity' oddiyroq."]
+]}
+};
+{
+const L = {
+uz:{tag:"IELTS va CEFR uchun ingliz tili lug'ati",heroT:"Har kuni 15 ta so'z. Yodda qoladigan usulda.",heroP:"Avval so'zlarni kontekstda o'rganing, keyin aralash testlarda mustahkamlang. Xato qilgan so'zlaringiz qaytib keladi va takrorlash rejasiga tushadi.",
+xp:"XP ball",streak:"kunlik seriya",mastered:"o'zlashtirildi",goal:"bugungi maqsad",review:"Zaif so'zlarni takrorlash",reviewSub:"Qiyin so'zlar va takrorlash vaqti kelganlar",reviewEmpty:"Hozircha takrorlanadigan so'z yo'q. Biror mavzuni o'rganib boshlang.",start:"Boshlash",
+topics:"Mavzular",topicsSub:"Har bir mavzuda 15 ta B2–C1 so'z",learn:"O'rganish",test:"Test",fam:"tanish",mas:"o'zlashtirilgan",new_:"yangi",custom:"O'z to'plamingiz",customSub:"O'z so'zlar ro'yxatingizni qo'shing",
+hard:"Qiyin so'zlar",hardEmpty:"Qiyin so'zlar ro'yxati bo'sh. Testda xato qilgan so'zlar shu yerga tushadi.",remove:"Olib tashlash",
+p1:"1-bosqich",p2:"2-bosqich · 15 ta so'zni o'rganish",p3:"3-bosqich · Test",cards:"Kartochkalar",cheat:"Umumiy jadval",
+trans:"Tarjima",def:"Ta'rif (inglizcha)",ex:"Misol",col:"Birikmalar",syn:"Sinonimlar",mis:"O'zbek o'quvchilari ko'p qiladigan xato",listen:"Tinglash",slow:"Sekin",prev:"Oldingi",next:"Keyingi",startTest:"Testni boshlash",markHard:"Qiyin deb belgilash",isHard:"Qiyin so'zlarda",
+kbdLearn:"Klaviatura: ← → kartochkalar, Probel tinglash, S sekin",kbdTest:"Klaviatura: 1–4 javob tanlash, Enter davom etish",
+qEU:"Bu so'zning o'zbekcha tarjimasini tanlang",qUE:"Qaysi inglizcha so'z mos keladi?",qDef:"Ta'rifga mos so'zni tanlang",qCloze:"Bo'sh joyga mos so'zni tanlang",tDef:"Ta'rifga qarab so'zni yozing",tCloze:"Bo'sh joyga tushib qolgan so'zni yozing",tUz:"Inglizcha yozing",
+typeHere:"Javobingizni yozing…",check:"Tekshirish",dk:"Bilmayman",ok:"To'g'ri!",no:"Noto'g'ri",almost:"Deyarli to'g'ri. To'g'ri yozilishi:",answer:"To'g'ri javob:",override:"Men to'g'ri yozgandim",cont:"Davom etish",quit:"Chiqish",hintL:"Maslahat",firstL:"Birinchi harf",
+toFam:"Tanish bo'ldi",toMas:"O'zlashtirildi",back:"Yana qaytadi",
+done:"Barakalla!",doneP:"Barcha so'zlar o'zlashtirildi. Birinchi urinishda xato qilinganlar qiyin so'zlarga tushdi va tez orada takrorlanadi.",acc:"birinchi urinishda aniqlik",xpE:"XP topildi",missed:"Qiyin so'zlarga qo'shildi",perfect:"Hammasi birinchi urinishda to'g'ri. Ajoyib!",again:"Qayta ishlash",home:"Bosh sahifa",nextRev:"Keyingi takrorlash",days:"kundan keyin",today:"bugun",
+aiT:"AI yordamida yaratish",aiP:"Mavzu nomini yozing. AI o'zbekcha tarjima, IPA, misol va xatolar bilan 15 ta so'z tayyorlaydi.",aiPh:"Masalan: Media va reklama",gen:"15 ta so'z yaratish",genIng:"Yaratilmoqda…",aiNA:"AI bu ko'rinishda ishlamayapti. Quyidagi ro'yxat usulidan foydalaning.",aiErr:"AI javobini o'qib bo'lmadi. Qayta urinib ko'ring.",
+pasteT:"Ro'yxatni joylashtirish",pasteP:"Har qatorga bitta so'z: inglizcha - o'zbekcha (5 tadan 15 tagacha). Ixtiyoriy: ; ta'rif ; misol gap",name:"To'plam nomi",save:"Saqlash",del:"O'chirish",errN:"Kamida 5 ta to'g'ri qator kerak (so'z - tarjima).",errName:"To'plamga nom bering.",more:"Boshqa IELTS mavzulari",saved:"To'plam saqlandi",
+noVoice:"Bu brauzerda ovoz yo'q",sample:"Namuna",reset:"Barcha natijalarni o'chirish",resetQ:"Barcha natijalar o'chirilsinmi? Yana bosing.",foot:"Natijalaringiz shu brauzerda saqlanadi.",words:"so'z",of:"/",
+pos:{noun:"ot",verb:"fe'l",adj:"sifat",adv:"ravish",phrase:"ibora"}},
+en:{tag:"English vocabulary for IELTS & CEFR",heroT:"15 words a day, learned so they stay.",heroP:"Study each word in context first, then lock it in with mixed tests. Missed words come back until you get them and join your review schedule.",
+xp:"XP points",streak:"day streak",mastered:"mastered",goal:"today's goal",review:"Review weak words",reviewSub:"Hard words and words due for review",reviewEmpty:"Nothing to review yet. Start by studying a topic.",start:"Start",
+topics:"Topics",topicsSub:"15 B2–C1 words in each topic",learn:"Learn",test:"Test",fam:"familiar",mas:"mastered",new_:"new",custom:"Your own set",customSub:"Add your own word list",
+hard:"Hard words",hardEmpty:"Your hard words list is empty. Words you miss in tests land here.",remove:"Remove",
+p1:"Phase 1",p2:"Phase 2 · Learn the 15 words",p3:"Phase 3 · Test",cards:"Cards",cheat:"Cheat sheet",
+trans:"Translation",def:"Definition",ex:"Example",col:"Collocations",syn:"Synonyms",mis:"Common mistake for Uzbek learners",listen:"Listen",slow:"Slow",prev:"Previous",next:"Next",startTest:"Start the test",markHard:"Mark as hard",isHard:"In hard words",
+kbdLearn:"Keys: ← → cards, Space listen, S slow",kbdTest:"Keys: 1–4 choose, Enter continue",
+qEU:"Choose the Uzbek translation",qUE:"Which English word matches?",qDef:"Choose the word for this definition",qCloze:"Choose the word that fits the gap",tDef:"Type the word from its definition",tCloze:"Type the missing word",tUz:"Type it in English",
+typeHere:"Type your answer…",check:"Check",dk:"I don't know",ok:"Correct!",no:"Not quite",almost:"Almost. Correct spelling:",answer:"Correct answer:",override:"I was right",cont:"Continue",quit:"Exit",hintL:"Hint",firstL:"First letter",
+toFam:"Now familiar",toMas:"Mastered",back:"Coming back",
+done:"Well done!",doneP:"Every word is mastered. Words you missed on the first try went to your hard words and will come back soon.",acc:"first-try accuracy",xpE:"XP earned",missed:"Added to hard words",perfect:"Everything right on the first try. Excellent!",again:"Practise again",home:"Home",nextRev:"Next review",days:"days",today:"today",
+aiT:"Generate with AI",aiP:"Type a topic. AI prepares 15 words with Uzbek translations, IPA, examples and common mistakes.",aiPh:"e.g. Media & Advertising",gen:"Generate 15 words",genIng:"Generating…",aiNA:"AI isn't available in this view. Use the list option below.",aiErr:"Couldn't read the AI's answer. Please try again.",
+pasteT:"Paste a list",pasteP:"One word per line: english - uzbek (5 to 15 lines). Optional: ; definition ; example sentence",name:"Set name",save:"Save",del:"Delete",errN:"Need at least 5 valid lines (word - translation).",errName:"Give the set a name.",more:"More IELTS topics",saved:"Set saved",
+noVoice:"No voice available in this browser",sample:"Sample",reset:"Reset all progress",resetQ:"Erase all progress? Click again.",foot:"Your progress is saved in this browser.",words:"words",of:"/",
+pos:{noun:"noun",verb:"verb",adj:"adj",adv:"adv",phrase:"phrase"}}
+};
+const MORE=[["Media va reklama","Media & Advertising"],["Sayohat va turizm","Travel & Tourism"],["Jinoyat va qonun","Crime & Law"],["Oila va munosabatlar","Family & Relationships"],["Sport va jismoniy tarbiya","Sport & Fitness"],["Oziq-ovqat va ovqatlanish","Food & Diet"],["Uy-joy va arxitektura","Housing & Architecture"],["San'at va adabiyot","Art & Literature"],["Fan va tadqiqot","Science & Research"],["Hukumat va siyosat","Government & Politics"],["Transport va shahar","Transport & Cities"],["Kosmos","Space Exploration"],["Til va muloqot","Language & Communication"],["Moda va iste'mol","Fashion & Consumerism"],["Energetika","Energy"],["Qishloq xo'jaligi","Agriculture"],["Suv resurslari","Water Resources"],["Bolalik va tarbiya","Childhood & Parenting"],["Hayvonlar huquqi","Animal Rights"]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hl=s=>esc(s).replace(/\*([^*]+)\*/g,"<mark>$1</mark>");
+const plain=s=>String(s??"").replace(/\*/g,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const dstr=d=>{const x=d||new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return dstr(d)};
+const today=()=>dstr();
+
+// ---------- state ----------
+const KEY="sozmaster.v1";
+const DEF={lang:"uz",accent:"en-US",xp:0,streak:0,last:"",day:"",dayXp:0,goal:60,w:{},hard:[],custom:[]};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=k=>L[S.lang][k]??k;
+
+// ---------- words ----------
+const mk=(a,tid,i)=>{const forms=String(a[0]).split("|");return{id:tid+"-"+i,tid,w:forms[0],alts:forms,pos:a[1]||"",cefr:a[2]||"",ipa:a[3]||"",uz:a[4]||"",def:a[5]||"",ex:a[6]||"",exUz:a[7]||"",col:String(a[8]||"").split(";").map(s=>s.trim()).filter(Boolean),syn:String(a[9]||"").split(",").map(s=>s.trim()).filter(Boolean),mis:a[10]||""}};
+let TOP=[],BY={};
+function buildTopics(){
+  TOP=Object.entries(RAW).map(([id,o])=>({id,uz:o.uz,en:o.en,c:o.c,words:o.words.map((a,i)=>mk(a,id,i))}));
+  for(const c of S.custom)TOP.push({id:c.id,uz:c.name,en:c.name,c:"#12a39a",custom:true,words:c.words.map((a,i)=>mk(a,c.id,i))});
+  BY={};for(const tp of TOP)for(const w of tp.words)BY[w.id]=w;
+}
+buildTopics();
+const tname=tp=>S.lang==="uz"?tp.uz:tp.en;
+const prog=id=>S.w[id]||null;
+const stage=id=>(S.w[id]&&S.w[id].s)||0;
+const formOf=w=>(w.ex.match(/\*([^*]+)\*/)||[])[1]||"";
+const hasCloze=w=>!!formOf(w);
+
+function gainXP(n){
+  const d=today();
+  if(S.day!==d){S.day=d;S.dayXp=0}
+  S.dayXp+=n;S.xp+=n;
+  if(S.last!==d){S.streak=(S.last===addDays(-1))?S.streak+1:1;S.last=d}
+  save();
+}
+const streakNow=()=>(S.last===today()||S.last===addDays(-1))?S.streak:0;
+const addHard=id=>{if(!S.hard.includes(id))S.hard.push(id)};
+const dueIds=()=>{const d=today();const set=new Set(S.hard.filter(id=>BY[id]));for(const[id,p]of Object.entries(S.w))if(BY[id]&&p.due&&p.due<=d)set.add(id);return[...set]};
+
+// ---------- audio ----------
+let voices=[];
+const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function speak(text,slow){
+  try{
+    const s=window.speechSynthesis;if(!s){toast(t("noVoice"));return}
+    s.cancel();const u=new SpeechSynthesisUtterance(plain(text));
+    u.lang=S.accent;u.rate=slow?0.6:0.95;
+    const norm=v=>v.lang.replace("_","-");
+    const v=voices.find(v=>norm(v)===S.accent&&/natural|google|samantha|daniel|serena/i.test(v.name))||voices.find(v=>norm(v)===S.accent)||voices.find(v=>norm(v).startsWith("en"));
+    if(v)u.voice=v;s.speak(u);
+  }catch(e){toast(t("noVoice"))}
+}
+let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2200)}
+
+// ---------- icons ----------
+const IC={spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+flame:'<svg viewBox="0 0 24 24" width="18" height="18" fill="#f2a516" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-1 1-3 0-9z"/></svg>',
+star:(c)=>`<svg class="sw" viewBox="0 0 80 80" aria-hidden="true"><g transform="translate(40 40)"><rect x="-22" y="-22" width="44" height="44" fill="${c}" opacity=".9"/><rect x="-22" y="-22" width="44" height="44" fill="${c}" transform="rotate(45)" opacity=".55"/><circle r="8" fill="#fff" opacity=".85"/></g></svg>`};
+
+// ---------- view state ----------
+let view="home",cur=null,Lr=null,Q=null,R=null,resetArm=false,aiBusy=false,cErr="",aiMsg="";
+let sample=null;
+try{window.claude&&window.claude.use&&window.claude.use("sample").then(s=>{sample=s;if(view==="custom")render()}).catch(()=>{})}catch(e){}
+
+function topBar(){
+  $("#bar").innerHTML=`<button class="logo" data-act="home" aria-label="So'zMaster"><i>S</i>So'zMaster</button><span class="sp"></span>
+  <div class="seg" role="group" aria-label="Accent"><button data-act="accent" data-v="en-US" class="${S.accent==="en-US"?"on":""}">US</button><button data-act="accent" data-v="en-GB" class="${S.accent==="en-GB"?"on":""}">UK</button></div>
+  <div class="seg" role="group" aria-label="Language"><button data-act="lang" data-v="uz" class="${S.lang==="uz"?"on":""}">O'zbekcha</button><button data-act="lang" data-v="en" class="${S.lang==="en"?"on":""}">English</button></div>`;
+  document.documentElement.lang=S.lang;
+}
+function hero(){
+  if(view!=="home"){$("#hero").innerHTML="";return}
+  const all=TOP.reduce((n,tp)=>n+tp.words.length,0);
+  const m=Object.keys(S.w).filter(id=>BY[id]&&S.w[id].s===2).length;
+  const dx=S.day===today()?S.dayXp:0;
+  $("#hero").innerHTML=`<div class="hero"><p style="margin:0 0 8px;font-size:14px">${esc(t("tag"))}</p><h1>${esc(t("heroT"))}</h1><p>${esc(t("heroP"))}</p>
+  <div class="stats"><div class="st"><b>${S.xp}</b><span>${t("xp")}</span></div>
+  <div class="st"><b>${IC.flame} ${streakNow()}</b><span>${t("streak")}</span></div>
+  <div class="st"><b>${m}<small style="font-size:.55em;opacity:.7"> / ${all}</small></b><span>${t("mastered")}</span></div>
+  <div class="st"><b>${Math.min(dx,S.goal)}<small style="font-size:.55em;opacity:.7"> / ${S.goal}</small></b><span>${t("goal")}</span><div class="goal"><i style="width:${Math.min(100,dx/S.goal*100)}%"></i></div></div></div></div>`;
+}
+
+function render(){
+  topBar();hero();
+  const a=$("#app");
+  if(view==="home")a.innerHTML=homeV();
+  else if(view==="learn")a.innerHTML=learnV();
+  else if(view==="test")a.innerHTML=testV();
+  else if(view==="result")a.innerHTML=resultV();
+  else if(view==="custom")a.innerHTML=customV();
+  if(view==="test"&&Q&&Q.cur&&!Q.ans){const i=$("#ans");if(i)i.focus()}
+  if(view==="test"&&Q&&Q.ans){const b=$("#contBtn");if(b)b.focus({preventScroll:true})}
+}
+function go(v){view=v;render();window.scrollTo({top:0})}
+
+// ---------- home ----------
+function homeV(){
+  const due=dueIds();
+  const cards=TOP.map(tp=>{
+    const n=tp.words.length,m=tp.words.filter(w=>stage(w.id)===2).length,f=tp.words.filter(w=>stage(w.id)===1).length;
+    return `<article class="topic">${IC.star(tp.c)}<h3>${esc(tname(tp))}</h3><div class="en">${esc(S.lang==="uz"?tp.en:tp.uz)}${tp.custom?"":` · ${n} ${t("words")}`}</div>
+    <div class="prog" aria-hidden="true"><i class="m" style="width:${m/n*100}%"></i><i class="f" style="width:${f/n*100}%"></i></div>
+    <div class="legend"><span><span class="dot" style="background:var(--tq)"></span><b>${m}</b> ${t("mas")}</span><span><span class="dot" style="background:var(--sun)"></span><b>${f}</b> ${t("fam")}</span><span><b>${n-m-f}</b> ${t("new_")}</span></div>
+    <div class="row"><button class="btn pri" data-act="learn" data-t="${esc(tp.id)}">${t("learn")}</button><button class="btn" data-act="test" data-t="${esc(tp.id)}">${t("test")}</button>${tp.custom?`<button class="btn ghost sm" data-act="delset" data-t="${esc(tp.id)}">${t("del")}</button>`:""}</div></article>`}).join("");
+  const hard=S.hard.filter(id=>BY[id]);
+  return `<section class="review anim"><div class="n">${due.length}</div><div class="t"><h3>${t("review")}</h3><p>${due.length?t("reviewSub"):t("reviewEmpty")}</p></div>${due.length?`<button class="btn sun" data-act="review">${t("start")}</button>`:""}</section>
+  <div class="sec"><h2>${t("topics")}</h2><small>${t("topicsSub")}</small></div>
+  <div class="grid">${cards}
+  <article class="topic" style="border-style:dashed">${IC.star("#f2a516")}<h3>+ ${t("custom")}</h3><div class="en">${t("customSub")}</div><div class="row" style="margin-top:auto"><button class="btn" data-act="custom">${t("custom")}</button></div></article></div>
+  <div class="sec"><h2>${t("hard")} · ${hard.length}</h2></div>
+  ${hard.length?`<div class="list">${hard.map(id=>{const w=BY[id];return`<div class="li"><b>${esc(w.w)}</b><span>${esc(w.uz)}</span><button class="aud" data-act="say" data-id="${esc(id)}" aria-label="${t("listen")}">${IC.spk}</button><button class="btn ghost sm" data-act="unhard" data-id="${esc(id)}">${t("remove")}</button></div>`}).join("")}</div>`:`<p class="help">${t("hardEmpty")}</p>`}
+  <p class="foot">${t("foot")} <button class="btn ghost sm" data-act="reset">${resetArm?t("resetQ"):t("reset")}</button></p>`;
+}
+
+// ---------- learn (phase 2) ----------
+function startLearn(tid){const tp=TOP.find(x=>x.id===tid);if(!tp)return;Lr={tp,i:0,sheet:false,seen:new Set([0])};go("learn")}
+function wordCard(w){
+  const h=S.hard.includes(w.id);
+  return `<div class="card anim"><div class="face">
+  <div class="wordline"><span class="word">${esc(w.w)}</span>${w.pos?`<span class="badge">${esc(L[S.lang].pos[w.pos]||w.pos)}</span>`:""}${w.cefr?`<span class="badge c">${esc(w.cefr)}</span>`:""}</div>
+  <div class="ipa">${w.ipa?`<span>${esc(w.ipa)}</span>`:""}<button class="aud" data-act="say" data-id="${esc(w.id)}">${IC.spk}${t("listen")}</button><button class="aud" data-act="say" data-slow="1" data-id="${esc(w.id)}">${IC.spk}${t("slow")}</button></div>
+  <div class="uz">${esc(w.uz)}</div></div>
+  <div class="body">
+  ${w.def?`<div><div class="lbl">${t("def")}</div>${esc(w.def)}</div>`:""}
+  ${w.ex?`<div><div class="lbl">${t("ex")}</div><div class="ex">${hl(w.ex)} <button class="aud" data-act="sayex" data-id="${esc(w.id)}" aria-label="${t("listen")}">${IC.spk}</button></div>${w.exUz?`<div class="exu">${hl(w.exUz)}</div>`:""}</div>`:""}
+  ${w.col.length?`<div><div class="lbl">${t("col")}</div><div class="cols">${w.col.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>`:""}
+  ${w.syn.length?`<div><div class="lbl">${t("syn")}</div>${esc(w.syn.join(", "))}</div>`:""}
+  ${w.mis?`<div class="mis"><div class="lbl">${t("mis")}</div>${esc(w.mis)}</div>`:""}
+  <div><button class="btn sm ${h?"sun":""}" data-act="togglehard" data-id="${esc(w.id)}">${h?"★ "+t("isHard"):"☆ "+t("markHard")}</button></div>
+  </div></div>`;
+}
+function learnV(){
+  const{tp,i,sheet}=Lr;const ws=tp.words;
+  const head=`<div class="shead"><button class="btn ghost sm" data-act="home">← ${t("home")}</button><h2>${esc(tname(tp))}</h2><div class="seg" style="background:var(--soft)"><button class="${!sheet?"on":""}" data-act="sheet" data-v="0" style="color:inherit">${t("cards")}</button><button class="${sheet?"on":""}" data-act="sheet" data-v="1" style="color:inherit">${t("cheat")}</button></div></div><div class="phase">${t("p2")}</div>`;
+  if(sheet)return head+`<div style="margin-top:14px"><table class="stack"><thead><tr><th>#</th><th>English</th><th>IPA</th><th>${t("trans")}</th><th>${t("col")}</th><th></th></tr></thead><tbody>${ws.map((w,k)=>`<tr><td>${k+1}</td><td class="w">${esc(w.w)} <span class="badge">${esc(L[S.lang].pos[w.pos]||w.pos)}</span></td><td>${esc(w.ipa)}</td><td>${esc(w.uz)}</td><td>${esc(w.col.slice(0,2).join("; "))}</td><td><button class="aud" data-act="say" data-id="${esc(w.id)}" aria-label="${t("listen")}">${IC.spk}</button></td></tr>`).join("")}</tbody></table>
+  <div class="nav"><span></span><button class="btn pri" data-act="test" data-t="${esc(tp.id)}">${t("startTest")} →</button></div></div>`;
+  const w=ws[i];
+  return head+`<div class="dots">${ws.map((x,k)=>`<button aria-label="${k+1}" data-act="goto" data-v="${k}" class="${k===i?"cur":Lr.seen.has(k)?"seen":""}"></button>`).join("")}</div>
+  <div class="phase" style="margin-bottom:8px">${i+1} ${t("of")} ${ws.length}</div>
+  ${wordCard(w)}
+  <div class="nav"><button class="btn" data-act="prev" ${i===0?"disabled":""}>← ${t("prev")}</button><span class="kbd">${t("kbdLearn")}</span>${i<ws.length-1?`<button class="btn pri" data-act="next">${t("next")} →</button>`:`<button class="btn sun" data-act="test" data-t="${esc(tp.id)}">${t("startTest")} →</button>`}</div>`;
+}
+function learnMove(d){const n=Lr.tp.words.length;const j=Math.max(0,Math.min(n-1,Lr.i+d));if(j===Lr.i)return;Lr.i=j;if(!Lr.seen.has(j)){Lr.seen.add(j);gainXP(1)}render()}
+
+// ---------- test engine (phase 3) ----------
+function startTest(words,mode,title,tid){
+  words=words.filter(Boolean);if(!words.length)return;
+  if(mode==="topic"&&Lr&&Lr.tp.id===tid&&Lr.seen.size>=words.length-1&&!Lr.bonus){Lr.bonus=1;gainXP(10)}
+  Q={mode,title,tid,words,st:{},miss:{},queue:shuffle(words.map(w=>w.id)),xp:0,right:0,total:0,cur:null,ans:null,last:""};
+  for(const w of words){Q.st[w.id]=(mode==="review"&&!S.hard.includes(w.id))?1:0;Q.miss[w.id]=0}
+  view="test";nextQ();window.scrollTo({top:0});
+}
+function pool(w){let p=Q.words.filter(x=>x.id!==w.id);if(p.length<3)p=p.concat(Object.values(BY).filter(x=>x.id!==w.id&&!p.includes(x)));return p}
+function opts(w,type){
+  const p=shuffle(pool(w));const val=x=>type==="mcEU"?x.uz:type==="mcCloze"?(formOf(x)||x.w):x.w;
+  const right=val(w);const out=[right];
+  for(const x of p){const v=val(x);if(v&&!out.some(o=>o.toLowerCase()===v.toLowerCase()))out.push(v);if(out.length===4)break}
+  return shuffle(out);
+}
+function nextQ(){
+  if(!Q.queue.length){finish();return}
+  const id=Q.queue.shift(),w=BY[id],s=Q.st[id];
+  let types=s===0?["mcEU","mcUE","mcDef","mcCloze"]:["tDef","tCloze","tUz"];
+  types=types.filter(x=>!((x==="mcDef"||x==="tDef")&&!w.def)&&!((x==="mcCloze"||x==="tCloze")&&!hasCloze(w)));
+  if(types.length>1)types=types.filter(x=>x!==Q.last);
+  const type=pick(types);Q.last=type;
+  const answer=type==="mcEU"?w.uz:type==="mcCloze"||type==="tCloze"?formOf(w):w.w;
+  Q.cur={id,type,s,answer,opts:type.startsWith("mc")?opts(w,type):null,hint:false};Q.ans=null;render();
+}
+const norm=s=>String(s||"").toLowerCase().replace(/[’‘`ʻʼ]/g,"'").replace(/[-‐–]/g," ").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function grade(given){
+  const c=Q.cur,w=BY[c.id];
+  if(c.opts)return{ok:given===c.answer,almost:false};
+  const g=norm(given);if(!g)return{ok:false,almost:false};
+  let targets=c.type==="tCloze"?[c.answer]:w.alts;
+  if(c.type==="tCloze"&&w.alts.length>1){const f=c.answer.toLowerCase();for(const a of w.alts)targets.push(f.replace(w.w.toLowerCase(),a.toLowerCase()))}
+  targets=targets.map(norm);
+  if(targets.includes(g))return{ok:true,almost:false};
+  if(targets.some(x=>x.length>=5&&lev(g,x)<=1))return{ok:true,almost:true};
+  return{ok:false,almost:false};
+}
+function answer(given){
+  if(!Q.cur||Q.ans)return;
+  const c=Q.cur,id=c.id,r=grade(given);
+  const snap={st:Q.st[id],miss:Q.miss[id],queue:Q.queue.slice(),hadHard:S.hard.includes(id),right:Q.right,xp:Q.xp,sx:S.xp,sd:S.dayXp};
+  Q.total++;
+  if(r.ok)applyRight(id,c.s);else applyWrong(id);
+  Q.ans={ok:r.ok,almost:r.almost,given,snap};
+  save();render();
+  if(r.ok)speak(BY[id].w);
+}
+function applyRight(id,s){Q.right++;const x=s===0?5:10;Q.xp+=x;gainXP(x);Q.st[id]=s+1;if(Q.st[id]<2)reinsert(id,3+Math.floor(Math.random()*3))}
+function applyWrong(id){Q.miss[id]++;Q.st[id]=0;addHard(id);reinsert(id,2+Math.floor(Math.random()*2))}
+function reinsert(id,k){Q.queue.splice(Math.min(k,Q.queue.length),0,id)}
+function override(){
+  const a=Q.ans;if(!a||a.ok)return;const id=Q.cur.id,sn=a.snap;
+  Q.st[id]=sn.st;Q.miss[id]=sn.miss;Q.queue=sn.queue;if(!sn.hadHard)S.hard=S.hard.filter(x=>x!==id);
+  applyRight(id,Q.cur.s);a.ok=true;a.over=true;save();render();
+}
+function testV(){
+  const c=Q.cur;if(!c)return"";
+  const w=BY[c.id],n=Q.words.length;
+  const m=Q.words.filter(x=>Q.st[x.id]>=2).length,f=Q.words.filter(x=>Q.st[x.id]===1).length;
+  const lbl={mcEU:t("qEU"),mcUE:t("qUE"),mcDef:t("qDef"),mcCloze:t("qCloze"),tDef:t("tDef"),tCloze:t("tCloze"),tUz:t("tUz")}[c.type];
+  const gapS=esc(w.ex).replace(/\*([^*]+)\*/,'<span class="gap"></span>').replace(/\*/g,"");
+  let prompt="";
+  if(c.type==="mcEU")prompt=`<div class="qt">${esc(w.w)}</div><div class="ipa">${esc(w.ipa)} <button class="aud" data-act="say" data-id="${esc(w.id)}">${IC.spk}</button></div>`;
+  else if(c.type==="mcUE"||c.type==="tUz")prompt=`<div class="qt" style="color:var(--tq)">${esc(w.uz)}</div>${c.type==="tUz"&&w.def?`<p class="help">${esc(w.def)}</p>`:""}`;
+  else if(c.type==="mcDef"||c.type==="tDef")prompt=`<div class="qs">“${esc(w.def)}”</div>${c.type==="tDef"?`<p class="help">${t("trans")}: ${esc(w.uz)}</p>`:""}`;
+  else prompt=`<div class="qs">${gapS}</div>${w.exUz?`<p class="help">${esc(plain(w.exUz))}</p>`:""}`;
+  const A=Q.ans;let body="";
+  if(c.opts){body=`<div class="opts">${c.opts.map((o,k)=>{let cls="";if(A){if(o===c.answer)cls="ok";else if(o===A.given)cls="no"}return`<button class="opt ${cls}" data-act="pick" data-k="${k}" ${A?"disabled":""}><span class="k">${k+1}</span><span>${esc(o)}</span></button>`}).join("")}</div>`}
+  else{body=`<form class="typ" id="typ" autocomplete="off"><input type="text" id="ans" placeholder="${t("typeHere")}" autocapitalize="off" spellcheck="false" ${A?`disabled value="${esc(A.given)}"`:""} aria-label="${t("typeHere")}"><button class="btn pri" ${A?"disabled":""}>${t("check")}</button></form>
+  ${A?"":`<div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="hint">${t("hintL")}</button><button class="btn ghost sm" data-act="dk">${t("dk")}</button>${c.hint?`<span class="help" style="margin:8px 0 0">${t("firstL")}: <b>${esc(c.answer[0])}</b> · ${c.answer.length} ${S.lang==="uz"?"harf":"letters"}</span>`:""}</div>`}`}
+  let fb="";
+  if(A){
+    const st=Q.st[c.id];const move=A.ok?(st>=2?t("toMas"):t("toFam")):t("back");
+    fb=`<div class="fb ${A.ok?"ok":"no"} anim"><div class="msg"><h3>${A.ok?(A.almost?t("almost")+" "+esc(c.answer):t("ok")):t("no")} <span class="phase">· ${move}</span></h3>
+    <p>${!A.ok?`${t("answer")} <b>${esc(c.answer)}</b> · `:""}<b>${esc(w.w)}</b> ${esc(w.ipa)} = ${esc(w.uz)}</p>${!A.ok&&w.mis?`<p class="help" style="margin:6px 0 0">${esc(w.mis)}</p>`:""}</div>
+    <button class="aud" data-act="say" data-id="${esc(w.id)}" aria-label="${t("listen")}">${IC.spk}</button>
+    ${!A.ok&&!c.opts&&A.given?`<button class="btn sm" data-act="override">${t("override")}</button>`:""}
+    <button class="btn pri" id="contBtn" data-act="cont">${t("cont")} ↵</button></div>`;
+  }
+  return `<div class="shead"><button class="btn ghost sm" data-act="home">← ${t("quit")}</button><h2>${esc(Q.title)}</h2><span class="phase">${Q.mode==="review"?t("review"):t("p3")}</span></div>
+  <div class="tprog" aria-hidden="true"><i style="width:${m/n*100}%;background:var(--tq)"></i><i style="width:${f/n*100}%;background:var(--sun)"></i></div>
+  <div class="tleg"><span><span class="dot" style="background:var(--tq)"></span>${m} ${t("mas")}</span><span><span class="dot" style="background:var(--sun)"></span>${f} ${t("fam")}</span><span>${n-m-f} ${t("new_")}</span><span class="sp"></span><span>+${Q.xp} XP</span></div>
+  <div class="card"><div class="q"><div class="qk">${lbl}</div>${prompt}${body}</div>${fb}</div>
+  <p class="kbd" style="margin-top:12px">${t("kbdTest")}</p>`;
+}
+function finish(){
+  const out=[];
+  for(const w of Q.words){
+    const id=w.id,miss=Q.miss[id],q=miss===0?5:miss===1?3:2;
+    const p=S.w[id]||{n:0,iv:0,ef:2.5,s:0};
+    if(q>=4){p.n++;p.iv=p.n===1?1:p.n===2?3:Math.round(p.iv*p.ef)}else{p.n=0;p.iv=1}
+    p.ef=Math.max(1.3,+(p.ef+0.1-(5-q)*(0.08+(5-q)*0.02)).toFixed(2));
+    p.due=addDays(p.iv);p.s=q>=4?2:1;S.w[id]=p;
+    if(miss===0&&Q.mode==="review")S.hard=S.hard.filter(x=>x!==id);
+    if(miss>0)out.push(id);
+  }
+  gainXP(20);Q.xp+=20;
+  const first=Q.words.length?Math.round((Q.words.length-out.length)/Q.words.length*100):0;
+  const nd=Math.min(...Q.words.map(w=>S.w[w.id].iv));
+  R={first,xp:Q.xp,missed:out,mode:Q.mode,tid:Q.tid,title:Q.title,next:nd};
+  save();go("result");
+}
+function resultV(){
+  return `<div class="anim" style="text-align:center;padding:10px 0"><div class="big">${R.first}%</div><h2 style="font-size:26px;margin-top:10px">${t("done")}</h2><p class="help" style="max-width:52ch;margin:8px auto">${R.missed.length?t("doneP"):t("perfect")}</p></div>
+  <div class="res"><div><b>${R.first}%</b><span>${t("acc")}</span></div><div><b>+${R.xp}</b><span>${t("xpE")}</span></div><div><b>${R.next===0?t("today"):R.next+" "+t("days")}</b><span>${t("nextRev")}</span></div></div>
+  ${R.missed.length?`<div class="sec"><h2>${t("missed")} · ${R.missed.length}</h2></div><div class="list">${R.missed.map(id=>{const w=BY[id];return`<div class="li"><b>${esc(w.w)}</b><span>${esc(w.uz)}</span><button class="aud" data-act="say" data-id="${esc(id)}" aria-label="${t("listen")}">${IC.spk}</button></div>`}).join("")}</div>`:""}
+  <div class="nav" style="justify-content:center;margin-top:24px">${R.mode==="topic"?`<button class="btn" data-act="test" data-t="${esc(R.tid)}">${t("again")}</button>`:""}${dueIds().length?`<button class="btn sun" data-act="review">${t("review")}</button>`:""}<button class="btn pri" data-act="home">${t("home")}</button></div>`;
+}
+
+// ---------- custom sets ----------
+function customV(){
+  const ai=!!sample;
+  return `<div class="shead"><button class="btn ghost sm" data-act="home">← ${t("home")}</button><h2>${t("custom")}</h2></div>
+  ${!window.claude?"":`<div class="panel"><h3>${t("aiT")}</h3><p class="help">${ai?t("aiP"):t("aiNA")}</p>
+  ${ai?`<form id="aiF" class="typ" style="margin-top:0"><input type="text" id="aiTopic" placeholder="${t("aiPh")}" ${aiBusy?"disabled":""}><button class="btn pri" ${aiBusy?"disabled":""}>${aiBusy?t("genIng"):t("gen")}</button></form>
+  <div class="lbl" style="margin-top:14px">${t("more")}</div><div class="chips">${MORE.map((m,k)=>`<button class="chip" data-act="aichip" data-k="${k}" ${aiBusy?"disabled":""}>${esc(S.lang==="uz"?m[0]:m[1])}</button>`).join("")}</div>${aiMsg?`<p class="err">${esc(aiMsg)}</p>`:""}`:""}</div>`}
+  <div class="panel" style="margin-top:14px"><h3>${t("pasteT")}</h3><p class="help">${t("pasteP")}</p>
+  <form id="pF"><input type="text" id="pName" placeholder="${t("name")}" style="margin-bottom:10px"><textarea id="pList" placeholder="resilient - chidamli
+ambiguous - noaniq ; open to more than one meaning ; The question was ambiguous.
+consensus - umumiy kelishuv"></textarea>${cErr?`<p class="err">${esc(cErr)}</p>`:""}<div class="row" style="margin-top:10px"><button class="btn pri">${t("save")}</button></div></form></div>`;
+}
+function parseList(txt){
+  const out=[];
+  for(const line of txt.split(/\n/)){
+    const l=line.trim();if(!l)continue;
+    const parts=l.split(";").map(s=>s.trim());
+    const m=parts[0].match(/^(.+?)\s*(?:\s[-–—=:]\s|\t)\s*(.+)$/);if(!m)continue;
+    const w=m[1].trim(),uz=m[2].trim();let ex=parts[2]||"";
+    if(ex&&!ex.includes("*")){const re=new RegExp("\\b("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\w*)","i");ex=re.test(ex)?ex.replace(re,"*$1*"):ex}
+    out.push([w,"","","",uz,parts[1]||"",ex,"","","",""]);
+    if(out.length===15)break;
+  }
+  return out;
+}
+function addSet(name,words){
+  const id="c"+Date.now().toString(36);S.custom.push({id,name,words});save();buildTopics();toast(t("saved"));startLearn(id);
+}
+async function genAI(topic){
+  if(!sample||aiBusy||!topic.trim())return;
+  aiBusy=true;aiMsg="";render();
+  const prompt=`You write IELTS/CEFR vocabulary lessons for Uzbek-speaking learners. Topic: "${topic.trim()}".
+Return ONLY a JSON array of exactly 15 objects (B2–C1, useful for IELTS writing and speaking, no duplicates, no proper nouns). Each object has these keys:
+"w": English word or short phrase in base form; "pos": one of noun, verb, adj, adv, phrase; "cefr": "B2" or "C1"; "ipa": British IPA between slashes;
+"uz": accurate Uzbek translation in Latin script (use o' and g'); "def": simple English definition, max 15 words;
+"ex": natural English example sentence with the target word form wrapped in *asterisks*; "exUz": Uzbek translation of the example with the translated word wrapped in *asterisks*;
+"col": array of 3 common collocations; "syn": array of 2 synonyms; "mis": one or two sentences in Uzbek about a typical mistake Uzbek learners make with this word (false friends, prepositions, pronunciation, spelling).`;
+  try{
+    let v=await sample.json(prompt,{modelTier:"default"});
+    if(v&&!Array.isArray(v)&&Array.isArray(v.words))v=v.words;
+    if(!Array.isArray(v))throw 0;
+    const s=x=>typeof x==="string"?x.slice(0,300):"";
+    const arr=v.filter(o=>o&&s(o.w)&&s(o.uz)).slice(0,15).map(o=>[s(o.w),s(o.pos),s(o.cefr),s(o.ipa),s(o.uz),s(o.def),s(o.ex),s(o.exUz),(Array.isArray(o.col)?o.col:[]).map(s).join("; "),(Array.isArray(o.syn)?o.syn:[]).map(s).join(", "),s(o.mis)]);
+    if(arr.length<5)throw 0;
+    aiBusy=false;addSet(topic.trim().slice(0,60),arr);
+  }catch(e){aiBusy=false;aiMsg=(e&&e.code==="not_granted")?t("aiNA"):t("aiErr");if(e&&e.code==="not_granted")sample=null;render()}
+}
+
+// ---------- events ----------
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,d=b.dataset;
+  if(a!=="reset")resetArm=false;
+  switch(a){
+    case"home":Q=null;go("home");break;
+    case"lang":S.lang=d.v;save();render();break;
+    case"accent":S.accent=d.v;save();render();speak("Hello");break;
+    case"learn":startLearn(d.t);break;
+    case"test":{const tp=TOP.find(x=>x.id===d.t);if(tp)startTest(tp.words,"topic",tname(tp),tp.id);break}
+    case"review":{const ids=dueIds();const hs=ids.filter(id=>S.hard.includes(id)),rest=ids.filter(id=>!S.hard.includes(id));startTest([...shuffle(hs),...shuffle(rest)].slice(0,15).map(id=>BY[id]),"review",t("review"));break}
+    case"custom":cErr="";aiMsg="";go("custom");break;
+    case"delset":S.custom=S.custom.filter(c=>c.id!==d.t);for(const k of Object.keys(S.w))if(k.startsWith(d.t+"-"))delete S.w[k];S.hard=S.hard.filter(k=>!k.startsWith(d.t+"-"));save();buildTopics();render();break;
+    case"say":speak(BY[d.id].w,!!d.slow);break;
+    case"sayex":speak(BY[d.id].ex);break;
+    case"togglehard":{const id=d.id;if(S.hard.includes(id))S.hard=S.hard.filter(x=>x!==id);else addHard(id);save();render();break}
+    case"unhard":S.hard=S.hard.filter(x=>x!==d.id);save();render();break;
+    case"sheet":Lr.sheet=d.v==="1";render();break;
+    case"goto":Lr.i=+d.v;if(!Lr.seen.has(Lr.i)){Lr.seen.add(Lr.i);gainXP(1)}render();break;
+    case"prev":learnMove(-1);break;
+    case"next":learnMove(1);break;
+    case"pick":answer(Q.cur.opts[+d.k]);break;
+    case"hint":Q.cur.hint=true;render();break;
+    case"dk":answer("");break;
+    case"override":override();break;
+    case"cont":nextQ();break;
+    case"aichip":{const m=MORE[+d.k];genAI(S.lang==="uz"?m[0]:m[1]);break}
+    case"reset":if(!resetArm){resetArm=true;render()}else{resetArm=false;const keep={lang:S.lang,accent:S.accent};S=Object.assign({},DEF,keep,{w:{},hard:[],custom:[]});save();buildTopics();render()}break;
+  }
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==="typ"){answer($("#ans").value)}
+  else if(f.id==="aiF"){genAI($("#aiTopic").value)}
+  else if(f.id==="pF"){
+    const name=$("#pName").value.trim(),list=parseList($("#pList").value);
+    if(!name){cErr=t("errName");render();return}
+    if(list.length<5){cErr=t("errN");const v=$("#pList").value;render();$("#pList").value=v;$("#pName").value=name;return}
+    cErr="";addSet(name.slice(0,60),list);
+  }
+});
+document.addEventListener("keydown",e=>{
+  const tg=e.target.tagName,typing=tg==="INPUT"||tg==="TEXTAREA";
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(view==="learn"&&Lr&&!Lr.sheet&&!typing){
+    if(e.key==="ArrowRight"){learnMove(1);e.preventDefault()}
+    else if(e.key==="ArrowLeft"){learnMove(-1);e.preventDefault()}
+    else if(e.key===" "&&tg!=="BUTTON"){speak(Lr.tp.words[Lr.i].w);e.preventDefault()}
+    else if(e.key==="s"||e.key==="S"){speak(Lr.tp.words[Lr.i].w,true)}
+  }
+  if(view==="test"&&Q&&Q.cur){
+    if(Q.ans&&e.key==="Enter"&&tg!=="BUTTON"){e.preventDefault();nextQ()}
+    else if(!Q.ans&&Q.cur.opts&&!typing&&/^[1-4]$/.test(e.key)){const o=Q.cur.opts[+e.key-1];if(o!==undefined)answer(o)}
+  }
+});
+render();
+}
+</script>
+</body>
+</html>
